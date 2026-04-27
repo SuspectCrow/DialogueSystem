@@ -3,12 +3,16 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameplayTagAssetInterface.h"
 #include "Components/ActorComponent.h"
 
 
 #include "SCBaseDialogueComponent.generated.h"
 
+class UCompositeDataTable;
+struct FSCDialogueTableRow;
 class USCBaseDialogueWidget;
+struct FSCDialogueLine;
 
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnConversationClosed);
@@ -25,32 +29,8 @@ enum class ESCDialogueState : uint8
 	Updated
 };
 
-USTRUCT(BlueprintType)
-struct FSCDialogueLine
-{
-	GENERATED_BODY()
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FText SpeakerName;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FText DialogueText;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TArray<FText> Options;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TSoftObjectPtr<USoundBase> Audio;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TSoftObjectPtr<UAnimMontage> Animation;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bUseGenericMontage = true;
-};
-
 UCLASS(ClassGroup=(Custom), BlueprintType, Blueprintable, meta=(BlueprintSpawnableComponent))
-class CROWDIALOGUESYSTEM_API USCBaseDialogueComponent : public UActorComponent
+class CROWDIALOGUESYSTEM_API USCBaseDialogueComponent : public UActorComponent, public IGameplayTagAssetInterface
 {
 	GENERATED_BODY()
 
@@ -59,16 +39,18 @@ public:
 	
 	virtual void BeginPlay() override;
 	
-	UPROPERTY(BlueprintAssignable)
+	virtual void GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const override;
+	
+	UPROPERTY(BlueprintAssignable, Category = "SC|Dialogue")
 	FOnConversationClosed OnConversationClosed;
 	
-	UPROPERTY(BlueprintAssignable)
+	UPROPERTY(BlueprintAssignable, Category = "SC|Dialogue")
 	FOnDialogueStarted OnDialogueStarted;
 	
-	UPROPERTY(BlueprintAssignable)
+	UPROPERTY(BlueprintAssignable, Category = "SC|Dialogue")
 	FOnDialogueOptionSelected OnDialogueOptionSelected;
 	
-	UPROPERTY(BlueprintAssignable)
+	UPROPERTY(BlueprintAssignable, Category = "SC|Dialogue")
 	FOnOptionNotify OnOptionNotify;
 	
 	/**
@@ -78,13 +60,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue")
 	void BindSingleOptionNotify(const FName RequestKey, FOnBindOptionNotify OnMatchEvent);
 	
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue")
 	void OpenConversation();
 	
-	UFUNCTION(BlueprintCallable)
+	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue")
 	void CloseConversation();
 	
-	UFUNCTION(BlueprintImplementableEvent)
+	UFUNCTION(BlueprintImplementableEvent, Category = "SC|Dialogue")
 	void Dialogue();
 	
 	/**
@@ -92,34 +74,72 @@ public:
 	 * @param DialogueState 
 	 * @param OptionIndex 
 	 */
-	UFUNCTION(BlueprintCallable, meta=(ExpandEnumAsExecs="DialogueState"))
+	UFUNCTION(BlueprintCallable, meta=(ExpandEnumAsExecs="DialogueState"), Category = "SC|Dialogue")
 	void AddDialogue(
 		const FSCDialogueLine& DialogueLine,
 		ESCDialogueState& DialogueState,
 		int32& OptionIndex);
 	
+	/**
+	 * Adds a dialogue line by searching a RowName within the public DialogueCompositeTable.
+	 * @param RowName The unique identifier of the dialogue row.
+	 * @param DialogueState Returns the update state for Blueprint flow control.
+	 * @param OptionIndex Returns the current option index if already progressed.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue", meta = (ExpandEnumAsExecs = "DialogueState"))
+	void AddDialogueFromComposite(
+		FName RowName,
+		ESCDialogueState& DialogueState,
+		int32& OptionIndex);
+
+	/**
+	 * Adds a dialogue line by searching a RowName within a specific DataTable provided as a parameter.
+	 * @param TargetTable The specific DataTable to search in.
+	 * @param RowName The unique identifier of the dialogue row.
+	 * @param DialogueState Returns the update state for Blueprint flow control.
+	 * @param OptionIndex Returns the current option index if already progressed.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue", meta = (ExpandEnumAsExecs = "DialogueState"))
+	void AddDialogueFromTable(
+		UDataTable* TargetTable,
+		FName RowName,
+		ESCDialogueState& DialogueState,
+		int32& OptionIndex);
+	
+	/**
+	 * @param Table 
+	 * @param RowName 
+	 * @param OutLine 
+	 * @return 
+	 */
+	bool GetDialogueRowData(const UDataTable* Table, FName RowName, FSCDialogueLine& OutLine);
+	
 	UFUNCTION()
 	void UpdateSelectedOption(int32 InDialogueIndex, int32 InOptionIndex);
 	
-	UPROPERTY(EditAnywhere)
+	/** Public reference for the composite table to be used by AddDialogueFromComposite */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SC|Dialogue")
+	UCompositeDataTable* DialogueCompositeTable;
+	
+	UPROPERTY(EditAnywhere, Category = "SC|Dialogue")
 	TSubclassOf<USCBaseDialogueWidget> DialogueWidgetClass;
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category = "SC|Dialogue")
 	int32 DialogueWidgetViewportIndex = 10;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "SC|Dialogue")
 	FText SpeakerName;
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category = "SC|Dialogue")
 	bool bUseAudio;
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category = "SC|Dialogue")
 	bool bUseAnimation;
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category = "SC|Dialogue")
 	FName MontageToPlayMeshTag;
 	
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, Category = "SC|Dialogue")
 	TSet<TSoftObjectPtr<UAnimMontage>> GenericDialogueMontages;
 
 protected:
@@ -147,6 +167,9 @@ protected:
 	
 	UFUNCTION(BlueprintCallable, meta=(CompactNodeTitle="Reset Notify"))
 	void ResetTriggeredNotify(FName Key);
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	FGameplayTagContainer OwnedGameplayTags;
 	
 	UPROPERTY(BlueprintReadOnly)
 	int32 DialogueIndex;

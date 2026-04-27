@@ -5,6 +5,9 @@
 
 #include "Blueprint/UserWidget.h"
 #include "Components/AudioComponent.h"
+#include "Engine/CompositeDataTable.h"
+#include "Structs/SCDialogueLine.h"
+#include "Structs/SCDialogueTableRow.h"
 #include "Widgets/SCBaseDialogueWidget.h"
 
 
@@ -41,6 +44,11 @@ void USCBaseDialogueComponent::BeginPlay()
 	}
 }
 
+void USCBaseDialogueComponent::GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const
+{
+	TagContainer = OwnedGameplayTags;
+}
+
 void USCBaseDialogueComponent::AddDialogue(
 	const FSCDialogueLine& DialogueLine,
 	ESCDialogueState& DialogueState,
@@ -72,6 +80,62 @@ void USCBaseDialogueComponent::AddDialogue(
 			return;
 		}
 	}
+}
+
+void USCBaseDialogueComponent::AddDialogueFromComposite(FName RowName, ESCDialogueState& DialogueState, int32& OptionIndex)
+{
+	if (!DialogueCompositeTable)
+	{
+		UE_LOG(LogTemp, Error, TEXT("DialogueCompositeTable is NULL on %s"), *GetOwner()->GetName());
+		DialogueState = ESCDialogueState::PassThrough;
+		return;
+	}
+
+	FSCDialogueLine FoundLine;
+	if (GetDialogueRowData(DialogueCompositeTable, RowName, FoundLine))
+	{
+		AddDialogue(FoundLine, DialogueState, OptionIndex);
+	}
+	else
+	{
+		DialogueState = ESCDialogueState::PassThrough;
+	}
+}
+
+void USCBaseDialogueComponent::AddDialogueFromTable(UDataTable* TargetTable, FName RowName, ESCDialogueState& DialogueState, int32& OptionIndex)
+{
+	if (!TargetTable)
+	{
+		UE_LOG(LogTemp, Error, TEXT("TargetTable is NULL in AddDialogueFromTable call."));
+		DialogueState = ESCDialogueState::PassThrough;
+		return;
+	}
+
+	FSCDialogueLine FoundLine;
+	if (GetDialogueRowData(TargetTable, RowName, FoundLine))
+	{
+		AddDialogue(FoundLine, DialogueState, OptionIndex);
+	}
+	else
+	{
+		DialogueState = ESCDialogueState::PassThrough;
+	}
+}
+
+bool USCBaseDialogueComponent::GetDialogueRowData(const UDataTable* Table, FName RowName, FSCDialogueLine& OutLine)
+{
+	if (!Table || RowName.IsNone()) return false;
+	
+	const FSCDialogueTableRow* FoundRow = Table->FindRow<FSCDialogueTableRow>(RowName, TEXT("DialogueContext"));
+	
+	if (FoundRow)
+	{
+		OutLine = FoundRow->DialogueData;
+		return true;
+	}
+
+	UE_LOG(LogTemp, Warning, TEXT("Row %s not found in table %s"), *RowName.ToString(), *Table->GetName());
+	return false;
 }
 
 void USCBaseDialogueComponent::UpdateSelectedOption(int32 InDialogueIndex, int32 InOptionIndex)
