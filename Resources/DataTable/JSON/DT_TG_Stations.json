@@ -1,0 +1,106 @@
+[
+	{
+		"Name": "C1",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"A2046472406A4ED7B6A138A0F2CA753F\", \"AbandonedBarn\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.MainTrainStation"
+		}
+	},
+	{
+		"Name": "C2",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"B615C92D4CEA557FDFBC54AF8C6566CE\", \"DryLands\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "C3",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"FC241EF44ACB4F49F240FA889D6BB893\", \"CoalShed\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "C4",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"A85765C845BDBE966944248BF2DF4821\", \"TownSquare\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "C5",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"7E2D842A49AAC7D9978337A31152679E\", \"FlowerGarden\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "C6",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"8161C0074547E918902300BF416488C5\", \"LumberjackCamp\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "C7",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"E93ED6B943F24D52E557168690AE4E26\", \"ShadyPassage\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "C8",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"70BDE35F41BEB58F84E84B801755E169\", \"TimberRoad\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "F1",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"7CCFBBBD45BFD6DBD0B2E3A0C57071B2\", \"PineHill\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "F2",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"E6696B14450E3F35E58963AC54C74C67\", \"MistySwamp\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "F3",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"802084AA49452DBF12922A88F7D9848A\", \"HuntersHut\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "F4",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"092EC7A046C82406528E5E93B7BE3CCD\", \"BearPit\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	},
+	{
+		"Name": "F5",
+		"DisplayName": "NSLOCTEXT(\"[FEC61CA74F2B774E28401FB465EBC6BD]\", \"D84187074F9E7C115C88828653305806\", \"DeepForest\")",
+		"StationType":
+		{
+			"TagName": "TG.StationType.SubTrainStation"
+		}
+	}
+]
