@@ -74,7 +74,7 @@ public:
 	 * @param DialogueState 
 	 * @param OptionIndex 
 	 */
-	UFUNCTION(BlueprintCallable, meta=(ExpandEnumAsExecs="DialogueState"), Category = "SC|Dialogue")
+	UFUNCTION(BlueprintCallable, meta=(BlueprintInternalUseOnly = "true",ExpandEnumAsExecs="DialogueState"), Category = "SC|Dialogue")
 	void AddDialogue(
 		const FSCDialogueLine& DialogueLine,
 		ESCDialogueState& DialogueState,
@@ -86,7 +86,7 @@ public:
 	 * @param DialogueState Returns the update state for Blueprint flow control.
 	 * @param OptionIndex Returns the current option index if already progressed.
 	 */
-	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue", meta = (ExpandEnumAsExecs = "DialogueState"))
+	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue", meta = (BlueprintInternalUseOnly = "true", ExpandEnumAsExecs = "DialogueState"))
 	void AddDialogueFromComposite(
 		FName RowName,
 		ESCDialogueState& DialogueState,
@@ -99,7 +99,7 @@ public:
 	 * @param DialogueState Returns the update state for Blueprint flow control.
 	 * @param OptionIndex Returns the current option index if already progressed.
 	 */
-	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue", meta = (ExpandEnumAsExecs = "DialogueState"))
+	UFUNCTION(BlueprintCallable, Category = "SC|Dialogue", meta = (BlueprintInternalUseOnly = "true",ExpandEnumAsExecs = "DialogueState"))
 	void AddDialogueFromTable(
 		UDataTable* TargetTable,
 		FName RowName,
